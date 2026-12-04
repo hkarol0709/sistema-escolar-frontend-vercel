@@ -1,3 +1,6 @@
+/* Estilos del formulario de registro de alumnos.
+   Siguen la misma línea visual que los formularios de administradores y maestros. */
+
 .wrapper {
   width: 100%;
   min-height: 100vh;
@@ -31,21 +34,36 @@
 .title-user {
   font-size: 28px;
   text-align: left;
-  font-family: Nexa-Bold;
+  font-family: Nexa-Bold, Arial, sans-serif;
   letter-spacing: 2px;
   color: #231f20;
-  text-transform: capitalize;
-  opacity: 1;
 }
 
 mat-form-field {
   width: 90% !important;
   margin-left: 5%;
-  height: 48px !important;
   text-align: left !important;
 }
 
-//Para la sección de botones
+/* Campos con contador (CURP y RFC): espacio extra para que el hint no se encime */
+.mat-hint-margin {
+  margin-bottom: 1rem;
+}
+
+/* El ícono para mostrar u ocultar la contraseña debe indicar que es clicable */
+.eye-icon {
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.invalid-feedback {
+  width: 90%;
+  margin-left: 5%;
+  margin-top: -1.8rem;
+  padding-left: 0.5rem;
+}
+
+/* Sección de botones */
 .section-buttons {
   width: 90%;
   margin-left: 5%;
@@ -56,21 +74,21 @@ mat-form-field {
   padding-bottom: 3rem;
 }
 
-.btn-primary {
+.btn-primary,
+.btn-danger {
   width: 208px;
   height: 48px;
-  background-color: #0092b8 !important;
-  border-color: #0092b8 !important;
   border-radius: 8px !important;
-  opacity: 1;
-  //Fuente
   text-align: center;
-  font-family: Nexa-Bold;
+  font-family: Nexa-Bold, Arial, sans-serif;
   font-size: 16px;
   font-weight: bold;
-  letter-spacing: 0px;
   color: #ffffff;
-  opacity: 1;
+}
+
+.btn-primary {
+  background-color: #0092b8 !important;
+  border-color: #0092b8 !important;
 }
 
 .btn-primary:hover {
@@ -78,104 +96,37 @@ mat-form-field {
   border-color: #017895 !important;
 }
 
-.btn-danger {
-  width: 208px;
-  height: 48px;
-  border-radius: 8px !important;
-  opacity: 1;
-  //Fuente
-  text-align: center;
-  font-family: Nexa-Bold;
-  font-size: 16px;
-  font-weight: bold;
-  letter-spacing: 0px;
-  color: #ffffff;
-  opacity: 1;
-}
-
-.mat-hint-margin {
-  margin-bottom: 1rem;
+/* Mientras se envía el registro el botón se ve inactivo */
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* =========================
-   Ajustes para el formulario en dispositivos móviles
+   Ajustes para dispositivos móviles (700px o menos)
    ========================= */
-
-/* Título del formulario (en móvil) */
 @media (max-width: 700px) {
   .title-user {
     font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    /* Asegura que el tamaño sea adecuado */
     line-height: 1.2;
-    margin-bottom: 0.5rem;
     text-align: center;
-    /* Centrado en dispositivos móviles */
-    white-space: normal;
-    /* Evita que el texto se divida o se sobreponga */
   }
 
-  .title-materias {
-    font-size: 1.2rem;
-    /* Asegura que el tamaño sea adecuado en dispositivos pequeños */
-    text-align: left;
-    margin-bottom: 1rem;
-  }
-
-  .select-materias {
-    width: 100%;
-    gap: 0.5rem;
-    padding-left: 1.5rem;
-  }
-
-  mat-form-field {
+  mat-form-field,
+  .invalid-feedback,
+  .section-buttons {
     width: 100% !important;
-    /* Hace que el formulario ocupe todo el ancho */
     margin-left: 0;
-    /* Elimina el margen de la izquierda en móviles */
-  }
-
-  /* Ajuste para los botones */
-  .btn-primary,
-  .btn-danger {
-    width: 100%;
-    /* Ancho completo para los botones en móviles */
-    font-size: 14px;
-    /* Reducción de tamaño en botones */
-    height: 48px;
   }
 
   .section-buttons {
     flex-direction: column;
-    /* Coloca los botones en columna en pantallas pequeñas */
     gap: 1rem;
-    /* Espaciado entre los botones */
   }
-}
 
-/* =========================
-   Ajustes adicionales para la vista móvil (≤ 700px)
-   ========================= */
-@media (max-width: 700px) {
-  .mat-form-field {
-    width: 100% !important;
-    margin-left: 0;
-    /* Elimina el margen */
+  .btn-primary,
+  .btn-danger {
+    width: 100%;
+    font-size: 14px;
   }
-}
-
-.invalid-feedback,
-.feedback-error {
-  margin-left: 2.5rem;
-}
-
-/* Mensajes de error de validación visibles */
-.invalid-feedback {
-  display: block;
-  color: #dc3545;
-  margin-top: -1.4rem;
-}
-
-/* Campo de fecha de nacimiento (datepicker) */
-.input-fecha {
-  cursor: pointer;
 }

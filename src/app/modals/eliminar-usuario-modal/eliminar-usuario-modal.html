@@ -1,0 +1,34 @@
+<button type="button" class="btn-cerrar" aria-label="Cerrar ventana" [disabled]="eliminando" (click)="cerrar()">
+  <mat-icon>close</mat-icon>
+</button>
+
+<div class="modal-cuerpo">
+  <div class="icono-alerta" [class.permanente]="textos.permanente" aria-hidden="true">
+    <mat-icon>{{ textos.permanente ? 'delete_forever' : 'person_off' }}</mat-icon>
+  </div>
+
+  <h2 mat-dialog-title class="titulo-modal">{{ textos.titulo }}</h2>
+
+  <mat-dialog-content class="contenido-modal">
+    <p class="pregunta">
+      ¿Estás seguro de que deseas eliminar este {{ data.rol }}?
+    </p>
+    @if (data.nombre) {
+      <p class="nombre-usuario">{{ data.nombre }}</p>
+    }
+    <p class="detalle">{{ textos.detalle }}</p>
+
+    @if (error) {
+      <p class="error-modal" role="alert">{{ error }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="acciones-modal">
+    <button type="button" class="btn-cancelar" [disabled]="eliminando" (click)="cerrar()">
+      Cancelar
+    </button>
+    <button type="button" class="btn-aceptar" [disabled]="eliminando" (click)="eliminar()">
+      {{ eliminando ? 'Eliminando...' : 'Aceptar' }}
+    </button>
+  </mat-dialog-actions>
+</div>

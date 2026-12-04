@@ -1,0 +1,74 @@
+<div class="wrapper">
+  <app-page-header [nombre]="name_user" [rol]="rol"></app-page-header>
+
+  <div class="container">
+    <div class="row mt-3 mb-4 text-center">
+      <div class="col-12">
+        <div class="alert alert-primary" role="alert">
+          <span class="title-table">Análisis de datos del sistema</span>
+        </div>
+      </div>
+    </div>
+
+    @if (cargando) {
+      <div class="alert alert-info" role="status">Cargando gráficas...</div>
+    } @else if (errorCarga) {
+      <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+        <span>No se pudieron obtener los datos de las gráficas.</span>
+        <button type="button" class="btn btn-outline-danger btn-sm" (click)="obtenerEstadisticas()">Reintentar</button>
+      </div>
+    } @else if (hayDatos) {
+      <section class="graph-section" aria-label="Análisis de usuarios">
+        <mat-card class="graph">
+          <mat-card-header><mat-card-title>Usuarios registrados por rol</mat-card-title></mat-card-header>
+          <mat-card-content>
+            @if (sinUsuarios) {
+              <p class="sin-datos">Aún no hay usuarios registrados.</p>
+            } @else {
+              <canvas baseChart type="pie" [data]="pieChartData" [options]="pieChartOptions" [plugins]="plugins"
+                aria-label="Gráfica de pastel de usuarios registrados por rol" role="img"></canvas>
+            }
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="graph">
+          <mat-card-header><mat-card-title>Maestros por área de investigación</mat-card-title></mat-card-header>
+          <mat-card-content>
+            @if (sinAreas) {
+              <p class="sin-datos">Aún no hay maestros registrados.</p>
+            } @else {
+              <canvas baseChart type="doughnut" [data]="doughnutChartData" [options]="doughnutChartOptions"
+                [plugins]="plugins" aria-label="Gráfica de dona de maestros por área de investigación" role="img"></canvas>
+            }
+          </mat-card-content>
+        </mat-card>
+      </section>
+
+      <section class="graph-section" aria-label="Análisis académico">
+        <mat-card class="graph">
+          <mat-card-header><mat-card-title>Materias más impartidas</mat-card-title></mat-card-header>
+          <mat-card-content>
+            @if (sinMaterias) {
+              <p class="sin-datos">Aún no hay materias asignadas a maestros.</p>
+            } @else {
+              <canvas baseChart type="bar" [data]="barChartData" [options]="barChartOptions" [plugins]="plugins"
+                aria-label="Gráfica de barras de materias más impartidas" role="img"></canvas>
+            }
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="graph">
+          <mat-card-header><mat-card-title>Distribución de edades de los alumnos</mat-card-title></mat-card-header>
+          <mat-card-content>
+            @if (sinEdades) {
+              <p class="sin-datos">Aún no hay alumnos con edad registrada.</p>
+            } @else {
+              <canvas baseChart type="bar" [data]="histogramaData" [options]="histogramaOptions" [plugins]="plugins"
+                aria-label="Histograma de alumnos por rango de edad" role="img"></canvas>
+            }
+          </mat-card-content>
+        </mat-card>
+      </section>
+    }
+  </div>
+</div>

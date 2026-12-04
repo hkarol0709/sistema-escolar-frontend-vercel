@@ -104,45 +104,41 @@ mat-form-field {
 /* Título del formulario (en móvil) */
 @media (max-width: 700px) {
   .title-user {
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-    /* Asegura que el tamaño sea adecuado */
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); /* Asegura que el tamaño sea adecuado */
     line-height: 1.2;
     margin-bottom: 0.5rem;
-    text-align: center;
-    /* Centrado en dispositivos móviles */
-    white-space: normal;
-    /* Evita que el texto se divida o se sobreponga */
+    text-align: center; /* Centrado en dispositivos móviles */
+    white-space: normal; /* Evita que el texto se divida o se sobreponga */
   }
 
   .title-materias {
-    font-size: 1.2rem;
-    /* Asegura que el tamaño sea adecuado en dispositivos pequeños */
+    font-size: 1.2rem; /* Asegura que el tamaño sea adecuado en dispositivos pequeños */
     text-align: left;
     margin-bottom: 1rem;
   }
 
+  .select-materias {
+    width: 100%;
+    gap: 0.5rem;
+    padding-left: 1.5rem;
+  }
+
   mat-form-field {
-    width: 100% !important;
-    /* Hace que el formulario ocupe todo el ancho */
-    margin-left: 0;
-    /* Elimina el margen de la izquierda en móviles */
+    width: 100% !important; /* Hace que el formulario ocupe todo el ancho */
+    margin-left: 0; /* Elimina el margen de la izquierda en móviles */
   }
 
   /* Ajuste para los botones */
   .btn-primary,
   .btn-danger {
-    width: 100%;
-    /* Ancho completo para los botones en móviles */
-    font-size: 14px;
-    /* Reducción de tamaño en botones */
+    width: 100%; /* Ancho completo para los botones en móviles */
+    font-size: 14px; /* Reducción de tamaño en botones */
     height: 48px;
   }
 
   .section-buttons {
-    flex-direction: column;
-    /* Coloca los botones en columna en pantallas pequeñas */
-    gap: 1rem;
-    /* Espaciado entre los botones */
+    flex-direction: column; /* Coloca los botones en columna en pantallas pequeñas */
+    gap: 1rem; /* Espaciado entre los botones */
   }
 }
 
@@ -152,8 +148,7 @@ mat-form-field {
 @media (max-width: 700px) {
   .mat-form-field {
     width: 100% !important;
-    margin-left: 0;
-    /* Elimina el margen */
+    margin-left: 0; /* Elimina el margen */
   }
 }
 
@@ -162,76 +157,9 @@ mat-form-field {
   margin-left: 2.5rem;
 }
 
-/* Mensajes de error de validación visibles */
-.invalid-feedback {
-  display: block;
-  color: #dc3545;
-  margin-top: -1.4rem;
-}
-
-/* Campo de fecha de nacimiento (datepicker) */
-.input-fecha {
-  cursor: pointer;
-}
-
-/* Sección de materias */
-.section-materias {
-  width: 90%;
-  margin-left: 5%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.title-materias {
-  font-size: 1.25rem;
-  font-family: Nexa-Bold;
-  color: #231f20;
-}
-
-/* Materias en cuadrícula: columnas parejas que se ajustan al ancho disponible */
-.select-materias {
+.materias-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 0.75rem;
-}
-
-.materia-item {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid #ced4da;
-  border-radius: 8px;
-  background: #fff;
-  cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
-
-  span {
-    font-size: 0.95rem;
-    color: #231f20;
-    line-height: 1.2;
-  }
-
-  .form-check-input {
-    flex-shrink: 0;
-    margin: 0;
-    cursor: pointer;
-  }
-
-  &:hover {
-    border-color: #0092b8;
-  }
-
-  /* Materia marcada */
-  &.seleccionada {
-    border-color: #0092b8;
-    background-color: #e6f6fa;
-  }
-}
-
-@media (max-width: 700px) {
-  .select-materias {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  width: 100%;
+  margin-bottom: 0.5rem;
 }

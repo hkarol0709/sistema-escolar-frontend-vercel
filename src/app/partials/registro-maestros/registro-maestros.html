@@ -3,68 +3,104 @@
     <div class="body-registro">
       <div class="row mt-3 mb-3">
         <div class="form-group col-12">
-          <label class="title-user" for="tipo_usuario"> Ingresa los datos del maestro </label>
+          <label class="title-user" for="tipo_usuario">
+            {{ editar ? 'Modifica los datos del maestro' : 'Ingresa los datos del maestro' }}
+          </label>
         </div>
       </div>
 
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>ID de trabajador</mat-label>
-        <input matInput [(ngModel)]="maestro.id_trabajador" name="id" placeholder="Escribe ID de trabajador" />
+        <input
+          matInput
+          [(ngModel)]="maestro.id_trabajador"
+          name="id_trabajador"
+          mask="000000000"
+          placeholder="Escribe ID de trabajador"
+        />
       </mat-form-field>
       @if (errors.id_trabajador) {
-      <div class="invalid-feedback">{{ errors.id_trabajador }}</div>
+        <div class="invalid-feedback">{{ errors.id_trabajador }}</div>
       }
 
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>Nombre</mat-label>
-        <input matInput [(ngModel)]="maestro.first_name" placeholder="Escribe nombre" (keypress)="soloLetras($event)" />
+        <input
+          matInput
+          [(ngModel)]="maestro.first_name"
+          name="first_name"
+          placeholder="Escribe nombre"
+          (keypress)="soloLetras($event)"
+        />
       </mat-form-field>
       @if (errors.first_name) {
-      <div class="invalid-feedback">{{ errors.first_name }}</div>
+        <div class="invalid-feedback">{{ errors.first_name }}</div>
       }
 
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>Apellidos</mat-label>
-        <input matInput [(ngModel)]="maestro.last_name" placeholder="Escribe apellidos"
-          (keypress)="soloLetras($event)" />
+        <input
+          matInput
+          [(ngModel)]="maestro.last_name"
+          name="last_name"
+          placeholder="Escribe apellidos"
+          (keypress)="soloLetras($event)"
+        />
       </mat-form-field>
       @if (errors.last_name) {
-      <div class="invalid-feedback">{{ errors.last_name }}</div>
+        <div class="invalid-feedback">{{ errors.last_name }}</div>
       }
 
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>Correo electrónico</mat-label>
-        <input matInput [(ngModel)]="maestro.email" placeholder="Escribe correo electrónico" [disabled]="editar" />
+        <input
+          matInput
+          [(ngModel)]="maestro.email"
+          name="email"
+          placeholder="Escribe correo electrónico"
+          [disabled]="editar"
+        />
       </mat-form-field>
       @if (errors.email) {
-      <div class="invalid-feedback">{{ errors.email }}</div>
+        <div class="invalid-feedback">{{ errors.email }}</div>
       }
 
       @if (!editar) {
-      <mat-form-field class="mat-input" appearance="outline">
-        <mat-label>Contraseña</mat-label>
-        <input matInput [(ngModel)]="maestro.password" [type]="inputType_1" placeholder="Escribe contraseña" />
-        <mat-icon matSuffix class="eye-icon" (click)="showPassword()">
-          {{ hide_1 ? 'visibility_off' : 'visibility' }}
-        </mat-icon>
-      </mat-form-field>
+        <mat-form-field class="mat-input" appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <input
+            matInput
+            [(ngModel)]="maestro.password"
+            name="password"
+            [type]="inputType_1"
+            placeholder="Escribe contraseña"
+          />
+          <mat-icon matSuffix class="eye-icon" (click)="showPassword()">
+            {{ hide_1 ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </mat-form-field>
       }
       @if (errors.password) {
-      <div class="invalid-feedback">{{ errors.password }}</div>
+        <div class="invalid-feedback">{{ errors.password }}</div>
       }
 
       @if (!editar) {
-      <mat-form-field class="mat-input" appearance="outline">
-        <mat-label>Confirmar contraseña</mat-label>
-        <input matInput [(ngModel)]="maestro.confirmar_password" [type]="inputType_2"
-          placeholder="Confirma la contraseña" />
-        <mat-icon matSuffix class="eye-icon" (click)="showPwdConfirmar()">
-          {{ hide_2 ? 'visibility_off' : 'visibility' }}
-        </mat-icon>
-      </mat-form-field>
+        <mat-form-field class="mat-input" appearance="outline">
+          <mat-label>Confirmar contraseña</mat-label>
+          <input
+            matInput
+            [(ngModel)]="maestro.confirmar_password"
+            name="confirmar_password"
+            [type]="inputType_2"
+            placeholder="Confirma la contraseña"
+          />
+          <mat-icon matSuffix class="eye-icon" (click)="showPwdConfirmar()">
+            {{ hide_2 ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </mat-form-field>
       }
       @if (errors.confirmar_password) {
-      <div class="invalid-feedback">{{ errors.confirmar_password }}</div>
+        <div class="invalid-feedback">{{ errors.confirmar_password }}</div>
       }
 
       <mat-form-field class="mat-input" appearance="outline">
@@ -76,33 +112,51 @@
         <mat-datepicker #pickerNacimiento startView="multi-year" [startAt]="fechaMax"></mat-datepicker>
       </mat-form-field>
       @if (errors.fecha_nacimiento) {
-      <div class="invalid-feedback">{{ errors.fecha_nacimiento }}</div>
+        <div class="invalid-feedback">{{ errors.fecha_nacimiento }}</div>
       }
 
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>Teléfono</mat-label>
-        <input matInput [(ngModel)]="maestro.telefono" mask="(000) 000-0000" placeholder="Escribe teléfono" />
+        <input
+          matInput
+          [(ngModel)]="maestro.telefono"
+          name="telefono"
+          mask="(000) 000-0000"
+          placeholder="Escribe teléfono"
+        />
       </mat-form-field>
       @if (errors.telefono) {
-      <div class="invalid-feedback">{{ errors.telefono }}</div>
+        <div class="invalid-feedback">{{ errors.telefono }}</div>
       }
 
       <mat-form-field class="mat-input mat-hint-margin" appearance="outline">
         <mat-label>RFC</mat-label>
-        <input matInput minlength="12" maxlength="13" [(ngModel)]="maestro.rfc" placeholder="Escribe RFC"
-          style="text-transform: uppercase" />
-        <mat-hint align="end">{{ maestro.rfc?.length || 0 }}/13</mat-hint>
+        <input
+          matInput
+          minlength="12"
+          maxlength="13"
+          [(ngModel)]="maestro.rfc"
+          name="rfc"
+          placeholder="Escribe RFC"
+          style="text-transform: uppercase"
+        />
+        <mat-hint align="end">{{ maestro.rfc.length || 0 }}/13</mat-hint>
       </mat-form-field>
       @if (errors.rfc) {
-      <div class="invalid-feedback">{{ errors.rfc }}</div>
+        <div class="invalid-feedback">{{ errors.rfc }}</div>
       }
 
       <mat-form-field class="mat-input" appearance="outline">
         <mat-label>Cubículo</mat-label>
-        <input matInput [(ngModel)]="maestro.cubiculo" placeholder="Escribe el cubículo" />
+        <input
+          matInput
+          [(ngModel)]="maestro.cubiculo"
+          name="cubiculo"
+          placeholder="Escribe el cubículo"
+        />
       </mat-form-field>
       @if (errors.cubiculo) {
-      <div class="invalid-feedback">{{ errors.cubiculo }}</div>
+        <div class="invalid-feedback">{{ errors.cubiculo }}</div>
       }
 
       <div style="width: 90%; margin-left: 5%">
@@ -110,39 +164,39 @@
         <select id="area_investigacion" class="form-select" [(ngModel)]="maestro.area_investigacion">
           <option value="" disabled>Selecciona el área de investigación</option>
           @for (area of areas; track area) {
-          <option [value]="area">{{ area }}</option>
+            <option [value]="area">{{ area }}</option>
           }
         </select>
       </div>
       @if (errors.area_investigacion) {
-      <div class="invalid-feedback">{{ errors.area_investigacion }}</div>
+        <div class="invalid-feedback">{{ errors.area_investigacion }}</div>
       }
 
       <div class="section-materias">
         <label class="title-materias">Materias que imparte</label>
         <div class="select-materias">
           @for (materia of materias; track materia) {
-          <label class="materia-item" [class.seleccionada]="revisarSeleccion(materia)">
-            <input class="form-check-input" type="checkbox" [id]="'materia_' + $index"
-              [checked]="revisarSeleccion(materia)" (change)="checkboxChange($event, materia)" />
-            <span>{{ materia }}</span>
-          </label>
+            <label class="materia-item" [class.seleccionada]="revisarSeleccion(materia)">
+              <input class="form-check-input" type="checkbox" [id]="'materia_' + $index"
+                [checked]="revisarSeleccion(materia)" (change)="checkboxChange($event, materia)" />
+              <span>{{ materia }}</span>
+            </label>
           }
         </div>
       </div>
-      @if (errors.materias_json) {
-      <div class="invalid-feedback">{{ errors.materias_json }}</div>
+      @if (errors.materias_array) {
+        <div class="invalid-feedback">{{ errors.materias_array }}</div>
       }
 
       <div class="section-buttons">
-        <button class="btn btn-danger" (click)="regresar()">Cancelar</button>
+        <button class="btn btn-danger" type="button" (click)="regresar()">Cancelar</button>
 
         @if (!editar) {
-        <button class="btn btn-primary" type="submit" (click)="registrar()">Registrar</button>
+          <button class="btn btn-primary" type="submit" [disabled]="enviando" (click)="registrar()">Registrar</button>
         }
 
         @if (editar) {
-        <button class="btn btn-primary" type="submit" (click)="actualizar()">Actualizar</button>
+          <button class="btn btn-primary" type="submit" [disabled]="enviando || cargando" (click)="actualizar()">Actualizar</button>
         }
       </div>
     </div>

@@ -60,10 +60,10 @@
     <div class="forms-area">
       <!-- Formularios (vistas) de cada usuario (inyección dinámica) -->
       @if (isAdmin) {
-        <app-registro-admin [rol]="tipo_user" [datos_user]="user"></app-registro-admin>
+        <app-registro-admin [rol]="tipo_user" [editar]="editar" [idUser]="idUser"></app-registro-admin>
       }
       @if (isMaestro) {
-        <app-registro-maestros [rol]="tipo_user" [datos_user]="user"></app-registro-maestros>
+        <app-registro-maestros [rol]="tipo_user" [editar]="editar" [idUser]="idUser"></app-registro-maestros>
       }
       @if (isAlumno) {
         <app-registro-alumnos [rol]="tipo_user" [datos_user]="user"></app-registro-alumnos>

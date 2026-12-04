@@ -1,0 +1,85 @@
+@if (isMobileView) {
+  <div
+    class="sidebar-overlay"
+    [ngClass]="{ 'mobile-open': mobileOpen }"
+    (click)="closeSidebar()"
+    aria-hidden="true"
+  ></div>
+}
+
+<aside class="sidebar" [ngClass]="{ 'mobile-open': mobileOpen }">
+  <nav aria-label="Navegación principal">
+    <ul class="sidebar-list">
+      @if (canSeeHomeItem()) {
+        <li>
+          <a routerLink="/home" routerLinkActive="active" (click)="closeSidebar()">
+            <mat-icon>home</mat-icon>
+            <span>Inicio</span>
+          </a>
+        </li>
+      }
+
+      @if (canSeeRegisterItem()) {
+        <li>
+          <a routerLink="/registro-usuarios" routerLinkActive="active" (click)="closeSidebar()">
+            <mat-icon>person_add</mat-icon>
+            <span>Registro</span>
+          </a>
+        </li>
+      }
+
+      @if (canSeeAdminItems()) {
+        <li>
+          <a routerLink="/administrador" routerLinkActive="active" (click)="closeSidebar()">
+            <mat-icon>admin_panel_settings</mat-icon>
+            <span>Admins</span>
+          </a>
+        </li>
+      }
+
+      @if (canSeeTeacherItems()) {
+        <li>
+          <a routerLink="/maestros" routerLinkActive="active" (click)="closeSidebar()">
+            <mat-icon>people</mat-icon>
+            <span>Maestros</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/materias" routerLinkActive="active" (click)="closeSidebar()">
+            <mat-icon>library_books</mat-icon>
+            <span>Materias</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/eventos-academicos" routerLinkActive="active" (click)="closeSidebar()">
+            <mat-icon>event</mat-icon>
+            <span>Eventos Académicos</span>
+          </a>
+        </li>
+      }
+
+      @if (canSeeStudentItems()) {
+        <li>
+          <a routerLink="/alumnos" routerLinkActive="active" (click)="closeSidebar()">
+            <mat-icon>school</mat-icon>
+            <span>Alumnos</span>
+          </a>
+        </li>
+      }
+
+      @if (canSeeGraphsItem()) {
+        <li>
+          <a routerLink="/graficas" routerLinkActive="active" (click)="closeSidebar()">
+            <mat-icon>bar_chart</mat-icon>
+            <span>Gráficas</span>
+          </a>
+        </li>
+      }
+    </ul>
+
+    <button type="button" class="logout-btn" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Cerrar sesión</span>
+    </button>
+  </nav>
+</aside>

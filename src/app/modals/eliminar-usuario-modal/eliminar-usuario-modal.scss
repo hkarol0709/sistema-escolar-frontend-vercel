@@ -1,0 +1,184 @@
+$color-peligro: #e84150;
+$color-peligro-hover: #ce1626;
+$color-aviso: #f59e0b;
+
+:host {
+  display: block;
+  position: relative;
+  font-family: Nexa, Roboto, Arial, sans-serif;
+  color: var(--text-main, #222);
+}
+
+/* Botón X en la esquina superior derecha */
+.btn-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-main, #222);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: rgba($color-peligro, 0.12);
+    color: $color-peligro;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-peligro;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.modal-cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 28px 24px;
+  text-align: center;
+}
+
+.icono-alerta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: rgba($color-aviso, 0.16);
+  color: $color-aviso;
+
+  &.permanente {
+    background: rgba($color-peligro, 0.14);
+    color: $color-peligro;
+  }
+
+  mat-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 34px;
+  }
+}
+
+.titulo-modal {
+  margin: 0 0 8px;
+  padding: 0;
+  font-family: Nexa-Bold, Roboto, Arial, sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  color: var(--text-main, #222);
+}
+
+.contenido-modal {
+  padding: 0;
+  overflow: visible;
+  /* Material fija su propio color en el contenido; se fuerza el del tema para que se lea en modo oscuro */
+  color: var(--text-main, #222) !important;
+
+  p {
+    margin: 0;
+  }
+}
+
+.pregunta {
+  font-size: 1rem;
+  color: var(--text-main, #222);
+}
+
+.nombre-usuario {
+  margin-top: 6px !important;
+  font-family: Nexa-Bold, Roboto, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.detalle {
+  margin-top: 10px !important;
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+.error-modal {
+  margin-top: 14px !important;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba($color-peligro, 0.12);
+  color: $color-peligro;
+  font-size: 0.875rem;
+}
+
+.acciones-modal {
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 0 0;
+  min-height: 0;
+
+  button {
+    min-width: 120px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-family: Nexa-Bold, Roboto, Arial, sans-serif;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+
+    &:focus-visible {
+      outline: 2px solid $color-peligro;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.btn-cancelar {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--text-main, #222);
+
+  &:hover:not(:disabled) {
+    background: rgba(128, 128, 128, 0.15);
+  }
+}
+
+.btn-aceptar {
+  border: 1px solid $color-peligro;
+  background: $color-peligro;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: $color-peligro-hover;
+    border-color: $color-peligro-hover;
+  }
+}
+
+@media (max-width: 420px) {
+  .modal-cuerpo {
+    padding: 28px 16px 20px;
+  }
+
+  .acciones-modal {
+    flex-direction: column-reverse;
+    width: 100%;
+
+    button {
+      width: 100%;
+    }
+  }
+}

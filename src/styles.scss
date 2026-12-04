@@ -252,3 +252,15 @@ button {
     opacity: 0.9;
   }
 }
+
+// ==========================================
+// MODALES (mat-dialog)
+// El overlay vive fuera de los componentes, por eso el panel se
+// estiliza aquí para seguir el tema claro/oscuro
+// ==========================================
+.modal-eliminar .mat-mdc-dialog-surface {
+  background: var(--table-bg, #fff) !important;
+  color: var(--text-main, #222) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25) !important;
+}

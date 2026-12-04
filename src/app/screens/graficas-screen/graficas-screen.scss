@@ -1,0 +1,35 @@
+/* Reutiliza el ancho, el título y los márgenes que usan las pantallas de listados */
+@use '../../shared/styles/listado';
+
+.graph-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.graph {
+  padding: 1rem;
+  background: var(--table-bg, #fff);
+  color: var(--text-main, #222);
+}
+
+mat-card-title {
+  font-family: Nexa-Bold;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Chart.js ajusta el canvas al contenedor; el límite evita gráficas gigantes en pantallas anchas */
+canvas {
+  display: block;
+  width: 100% !important;
+  max-height: 380px;
+}
+
+.sin-datos {
+  margin: 2rem 0;
+  text-align: center;
+  color: var(--text-main, #222);
+  opacity: 0.7;
+}

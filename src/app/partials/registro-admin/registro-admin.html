@@ -3,7 +3,9 @@
     <div class="body-registro">
       <div class="row mt-3 mb-3">
         <div class="form-group col-12">
-          <label class="title-user notranslate" for="tipo_usuario"> Ingresa los datos del administrador </label>
+          <label class="title-user notranslate" for="tipo_usuario">
+            {{ editar ? 'Modifica los datos del administrador' : 'Ingresa los datos del administrador' }}
+          </label>
         </div>
       </div>
 
@@ -118,7 +120,7 @@
           placeholder="Escribe RFC"
           style="text-transform: uppercase"
         />
-        <mat-hint align="end">{{ admin.rfc?.length || 0 }}/13</mat-hint>
+        <mat-hint align="end">{{ admin.rfc.length || 0 }}/13</mat-hint>
       </mat-form-field>
       @if (errors.rfc) {
         <div class="invalid-feedback">{{ errors.rfc }}</div>
@@ -141,14 +143,14 @@
       }
 
       <div class="section-buttons">
-        <button class="btn btn-danger" (click)="regresar()">Cancelar</button>
+        <button class="btn btn-danger" type="button" (click)="regresar()">Cancelar</button>
 
         @if (!editar) {
-          <button class="btn btn-primary" type="submit" (click)="registrar()">Registrar</button>
+          <button class="btn btn-primary" type="submit" [disabled]="enviando" (click)="registrar()">Registrar</button>
         }
 
         @if (editar) {
-          <button class="btn btn-primary" type="submit" (click)="actualizar()">Actualizar</button>
+          <button class="btn btn-primary" type="submit" [disabled]="enviando || cargando" (click)="actualizar()">Actualizar</button>
         }
       </div>
     </div>

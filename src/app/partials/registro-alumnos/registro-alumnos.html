@@ -3,7 +3,9 @@
     <div class="body-registro">
       <div class="row mt-3 mb-3">
         <div class="form-group col-12">
-          <label class="title-user" for="tipo_usuario"> Ingresa los datos del alumno </label>
+          <label class="title-user" for="tipo_usuario">
+            {{ editar ? 'Modifica los datos del alumno' : 'Ingresa los datos del alumno' }}
+          </label>
         </div>
       </div>
 
@@ -131,7 +133,7 @@
         }
 
         @if (editar) {
-          <button class="btn btn-primary" type="submit" (click)="actualizar()">
+          <button class="btn btn-primary" type="submit" [disabled]="enviando || cargando" (click)="actualizar()">
             Actualizar
           </button>
         }

@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { Observable, throwError } from 'rxjs';
 import { AdministradoresService } from '../../services/administradores-service';
 import { MaestrosService } from '../../services/maestros-service';
+import { AlumnosService } from '../../services/alumnos-service';
 import { mensajeError } from '../../shared/mensaje-error';
 
 // Datos que recibe el modal desde la pantalla que lo abre
@@ -46,6 +47,7 @@ export class EliminarUsuarioModal {
   private dialogRef = inject(MatDialogRef<EliminarUsuarioModal, boolean>);
   private administradoresService = inject(AdministradoresService);
   private maestrosService = inject(MaestrosService);
+  private alumnosService = inject(AlumnosService);
 
   public textos = TEXTOS[this.data.rol];
   public eliminando: boolean = false;
@@ -84,8 +86,10 @@ export class EliminarUsuarioModal {
       case 'maestro':
         // DELETE: borra el registro
         return this.maestrosService.eliminarMaestro(this.data.id);
+      case 'alumno':
+        // DELETE: borra el registro
+        return this.alumnosService.eliminarAlumno(this.data.id);
       default:
-        // Pendiente: la práctica de alumnos agrega aquí su llamada al servicio de alumnos
         return throwError(() => new Error('Eliminación no disponible para este tipo de usuario'));
     }
   }

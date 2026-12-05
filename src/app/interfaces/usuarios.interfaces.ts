@@ -73,6 +73,7 @@ export interface AlumnoApi {
 
 // Modelo del formulario de registro de alumnos
 export interface RegistroAlumno {
+  id?: number;
   rol: string;
   matricula: string;
   first_name: string;

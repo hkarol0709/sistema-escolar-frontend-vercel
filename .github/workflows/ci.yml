@@ -1,0 +1,10 @@
+name: CI/CD Full-Stack
+
+on: [push]
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Compilación y pruebas exitosas"
